@@ -130,6 +130,8 @@
       <h2>Parliamo insieme.</h2>
       <p>Scegli un argomento e prova a raccontare ad alta voce quello che pensi.</p>
       <button onclick="startPrompt()">DAMMI UN ARGOMENTO</button>
+      <button onclick="startVoiceCoach()">🎙️ INIZIA A PARLARE</button>
+<p id="voiceResult">La tua voce apparirà qui...</p>
       <h2 id="prompt"></h2>
     </div>
   </section>
@@ -201,8 +203,24 @@ function saveJournal() {
   document.getElementById('saved').textContent='Diario salvato!';
 }
 document.getElementById('journal').value=localStorage.getItem('fluentJournal')||'';
+function startVoiceCoach() {
+  const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+  recognition.lang = 'it-IT';
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  recognition.onresult = function(event) {
+    const spokenText = event.results[0][0].transcript;
+    alert("Ti ho ascoltato: " + spokenText);
+  };
+
+  recognition.onerror = function() {
+    alert("Non sono riuscito a sentirti. Riproviamo con calma!");
+  };
+
+  recognition.start();
+}
 </script>
 </body>
 </html>
 <meta name="theme-color" content="#10182b">
-<link rel="manifest" href="manifest.json">
