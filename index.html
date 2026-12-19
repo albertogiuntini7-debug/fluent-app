@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10182b">
+  <title>FLUENT - Il tuo percorso</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #10182b;
+      color: #fff;
+      padding-bottom: 90px;
+    }
+    header { padding: 28px 22px 12px; }
+    .logo { font-size: 27px; font-weight: 800; letter-spacing: 3px; }
+    .subtitle { color: #9cabc5; font-size: 12px; margin-top: 6px; }
+    main { padding: 15px 20px; }
+    .welcome { font-size: 28px; font-weight: 750; margin: 15px 0 8px; }
+    .muted { color: #a7b5ca; line-height: 1.5; }
+    .card {
+      background: #1c2941;
+      border: 1px solid #2a3a57;
+      border-radius: 20px;
+      padding: 20px;
+      margin-top: 17px;
+    }
+    .tag { color: #82b8ff; font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+    h2 { font-size: 19px; margin: 12px 0 8px; }
+    p { color: #b1bfd3; font-size: 14px; line-height: 1.5; }
+    button {
+      background: #4289ee;
+      color: white;
+      border: 0;
+      border-radius: 13px;
+      padding: 15px;
+      width: 100%;
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .tile {
+      background: #1c2941;
+      border: 1px solid #2a3a57;
+      border-radius: 17px;
+      padding: 17px 13px;
+      text-align: left;
+      color: white;
+      min-height: 112px;
+    }
+    .tile span { font-size: 24px; display: block; margin-bottom: 13px; }
+    .tile strong { font-size: 14px; }
+    .tile small { display: block; color: #a7b5ca; margin-top: 6px; }
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #17233a;
+      border-top: 1px solid #30405a;
+      display: flex;
+      justify-content: space-around;
+      padding: 13px 4px 24px;
+    }
+    nav button {
+      width: auto;
+      background: transparent;
+      color: #a9bad3;
+      padding: 5px;
+      margin: 0;
+      font-size: 11px;
+    }
+    nav button.active { color: #76adff; }
+    .hidden { display: none; }
+    .exercise { padding: 14px 0; border-bottom: 1px solid #34425a; }
+    .exercise:last-child { border: 0; }
+    .exercise label { display: flex; gap: 10px; align-items: flex-start; }
+    input { accent-color: #4289ee; margin-top: 4px; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">FLUENT<span style="color:#4289ee">.</span></div>
+  <div class="subtitle">IL TUO ALLENATORE PERSONALE</div>
+</header>
+
+<main>
+  <section id="home">
+    <div class="welcome">Un passo alla volta.</div>
+    <div class="muted">Oggi puoi dedicare del tempo a te stesso. Non devi essere perfetto: devi solo allenarti.</div>
+
+    <div class="card">
+      <div class="tag">IL TUO ALLENAMENTO</div>
+      <h2>La tua sessione quotidiana</h2>
+      <p>Respirazione, fluidità, conversazione e sicurezza.</p>
+      <button onclick="showPage('training')">INIZIA ALLENAMENTO →</button>
+    </div>
+
+    <h2 style="margin-top:27px">Il tuo spazio personale</h2>
+    <div class="grid">
+      <button class="tile" onclick="showPage('coach')"><span>🎙️</span><strong>Coach</strong><small>Allenati a parlare</small></button>
+      <button class="tile" onclick="showPage('sos')"><span>⚡</span><strong>Modalità SOS</strong><small>Gestisci i momenti difficili</small></button>
+      <button class="tile" onclick="showPage('challenges')"><span>🎯</span><strong>Sfide</strong><small>Esci dalla tua zona di comfort</small></button>
+      <button class="tile" onclick="showPage('progress')"><span>📈</span><strong>Progressi</strong><small>Osserva il tuo percorso</small></button>
+    </div>
+  </section>
+
+  <section id="training" class="hidden">
+    <h1>Allenamento</h1>
+    <p>Una sessione tranquilla, senza fretta.</p>
+    <div class="card">
+      <div class="tag">SESSIONE DI OGGI</div>
+      <div class="exercise"><label><input type="checkbox"> <span><strong>Respirazione consapevole</strong><p>Per due minuti, respira comodamente e lascia che il respiro sia naturale.</p></span></label></div>
+      <div class="exercise"><label><input type="checkbox"> <span><strong>Lettura ad alta voce</strong><p>Leggi un breve testo, facendo pause dove ne senti il bisogno.</p></span></label></div>
+      <div class="exercise"><label><input type="checkbox"> <span><strong>Parola spontanea</strong><p>Racconta per due minuti qualcosa della tua giornata.</p></span></label></div>
+      <div class="exercise"><label><input type="checkbox"> <span><strong>Piccola sfida</strong><p>Inizia una conversazione semplice, se te la senti.</p></span></label></div>
+    </div>
+    <button onclick="showPage('home')">TORNA ALLA HOME</button>
+  </section>
+
+  <section id="coach" class="hidden">
+    <h1>Il tuo Coach</h1>
+    <div class="card">
+      <div class="tag">SPAZIO DI ALLENAMENTO</div>
+      <h2>Parliamo insieme.</h2>
+      <p>Scegli un argomento e prova a raccontare ad alta voce quello che pensi.</p>
+      <button onclick="startPrompt()">DAMMI UN ARGOMENTO</button>
+      <h2 id="prompt"></h2>
+    </div>
+  </section>
+
+  <section id="sos" class="hidden">
+    <h1>Modalità SOS</h1>
+    <div class="card">
+      <h2>Prenditi il tuo tempo.</h2>
+      <p>Se senti arrivare un blocco, non devi forzare la parola. Puoi fare una pausa, rilassare la tensione e riprendere quando sei pronto.</p>
+      <button onclick="showTip()">MOSTRAMI UN SUGGERIMENTO</button>
+      <h2 id="tip"></h2>
+    </div>
+  </section>
+
+  <section id="challenges" class="hidden">
+    <h1>Le tue sfide</h1>
+    <div class="card">
+      <h2>Piccoli passi nel mondo reale</h2>
+      <p>Prova a salutare una persona, chiedere un'informazione o fare una breve conversazione. Puoi scegliere il tuo ritmo.</p>
+    </div>
+  </section>
+
+  <section id="progress" class="hidden">
+    <h1>I tuoi progressi</h1>
+    <div class="card">
+      <h2>Il tuo percorso conta.</h2>
+      <p>Annota come ti senti oggi e cosa hai imparato.</p>
+      <textarea id="journal" placeholder="Oggi mi sono sentito..." style="width:100%;height:110px;border-radius:12px;padding:12px;background:#10182b;color:white;border:1px solid #435574"></textarea>
+      <button onclick="saveJournal()">SALVA IL MIO DIARIO</button>
+      <p id="saved"></p>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button class="active" onclick="showPage('home',this)">⌂ Home</button>
+  <button onclick="showPage('training',this)">◉ Allenamento</button>
+  <button onclick="showPage('coach',this)">◉ Coach</button>
+  <button onclick="showPage('progress',this)">↗ Progressi</button>
+</nav>
+
+<script>
+function showPage(id,btn) {
+  document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+}
+const prompts = [
+  "Racconta come è andata la tua giornata.",
+  "Descrivi un posto che ti piace.",
+  "Immagina di conoscere una persona nuova: come inizieresti una conversazione?",
+  "Parla di un obiettivo che vorresti raggiungere."
+];
+function startPrompt() {
+  document.getElementById('prompt').textContent=prompts[Math.floor(Math.random()*prompts.length)];
+}
+const tips = [
+  "Fai una pausa comoda. Non devi riempire ogni silenzio.",
+  "Lascia che la parola arrivi senza forzarla.",
+  "Ricorda: puoi parlare anche con qualche blocco. Non devi nasconderlo.",
+  "Porta gentilmente l'attenzione a ciò che vuoi comunicare, non a come vieni percepito."
+];
+function showTip() {
+  document.getElementById('tip').textContent=tips[Math.floor(Math.random()*tips.length)];
+}
+function saveJournal() {
+  localStorage.setItem('fluentJournal',document.getElementById('journal').value);
+  document.getElementById('saved').textContent='Diario salvato!';
+}
+document.getElementById('journal').value=localStorage.getItem('fluentJournal')||'';
+</script>
+</body>
+</html>
+<meta name="theme-color" content="#10182b">
+<link rel="manifest" href="manifest.json">

@@ -1,0 +1,11 @@
+
+{
+  "name": "FLUENT - Personal Coach",
+  "short_name": "FLUENT",
+  "description": "Il tuo percorso personale per migliorare la comunicazione",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#10182b",
+  "theme_color": "#10182b",
+  "orientation": "portrait"
+}
